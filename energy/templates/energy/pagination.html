@@ -1,0 +1,5 @@
+{% load energy_fa l10n %}<nav class="pagination" aria-label="صفحه‌بندی">
+{% if page.has_previous %}<a class="button secondary" href="?{% if query %}{{ query }}&amp;{% endif %}page={{ page.previous_page_number|unlocalize }}">صفحهٔ قبل</a>{% endif %}
+<span>صفحهٔ {{ page.number|digits }} از {{ page.paginator.num_pages|digits }} · {{ page.paginator.count|fa_number }} رکورد</span>
+{% if page.has_next %}<a class="button secondary" href="?{% if query %}{{ query }}&amp;{% endif %}page={{ page.next_page_number|unlocalize }}">صفحهٔ بعد</a>{% endif %}
+</nav>

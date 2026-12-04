@@ -1,0 +1,63 @@
+erDiagram
+    ef_country ||--o{ ef_plant : hosts
+    ef_source ||--o{ ef_plant : classifies
+    ef_plant ||--o{ ef_generation : produces
+    ef_country ||--o{ ef_consumption : scopes
+    ef_country ||--o{ ef_history : scopes
+    ef_zone ||--o{ ef_opsd_price : quotes
+    ef_zone ||--o{ ef_manual_price : quotes
+    ef_country {
+        bigint id PK
+        varchar code UK
+        varchar name
+    }
+    ef_source {
+        bigint id PK
+        varchar code UK
+        varchar name
+    }
+    ef_zone {
+        bigint id PK
+        varchar code UK
+        varchar name
+    }
+    ef_plant {
+        bigint id PK
+        varchar code UK
+        varchar name
+        bigint country_id FK
+        bigint source_id FK
+        numeric capacity_mw
+    }
+    ef_generation {
+        bigint id PK
+        bigint plant_id FK "with hour: UNIQUE"
+        timestamptz hour
+        numeric mwh
+    }
+    ef_consumption {
+        bigint id PK
+        bigint country_id FK "with hour: UNIQUE"
+        timestamptz hour
+        numeric mwh
+    }
+    ef_history {
+        bigint id PK
+        bigint country_id FK "with hour: UNIQUE"
+        timestamptz hour
+        numeric load_mw "nullable"
+        numeric solar_mw "nullable"
+        numeric wind_mw "nullable"
+    }
+    ef_opsd_price {
+        bigint id PK
+        bigint zone_id FK "with hour: UNIQUE"
+        timestamptz hour
+        numeric eur_mwh
+    }
+    ef_manual_price {
+        bigint id PK
+        bigint zone_id FK "with hour: UNIQUE"
+        timestamptz hour
+        numeric eur_mwh
+    }

@@ -1,0 +1,51 @@
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Django and local runtime files
+*.log
+db.sqlite3
+staticfiles/
+media/
+
+# IDEs and editors
+.vscode/
+.idea/
+*.swp
+
+# Operating systems
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# PostgreSQL local data and backups
+pgdata/
+postgres-data/
+*.dump
+*.backup
+*.sql.gz
+*.tar
+
+# Downloaded datasets and archives
+*.csv
+*.parquet
+*.xlsx
+*.zip
+
+# Test and coverage artifacts
+.pytest_cache/
+.coverage
+htmlcov/

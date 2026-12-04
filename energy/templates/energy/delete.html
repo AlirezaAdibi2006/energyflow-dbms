@@ -1,0 +1,2 @@
+{% extends 'energy/base.html' %}{% load energy_fa %}
+{% block content %}<h1>{{ title }}</h1><form class="panel form-panel" method="post">{% csrf_token %}<p>این کار قابل بازگشت نیست. آیا از حذف این رکورد مطمئنید؟</p><p><bdi>{% if resource == 'plants' %}{{ item }}{% else %}{{ item.hour|jalali }} (UTC){% endif %}</bdi></p><div class="actions"><button class="button danger" type="submit">تأیید حذف</button><a class="button secondary" href="{% url 'detail' resource item.pk %}">انصراف</a></div></form>{% endblock %}

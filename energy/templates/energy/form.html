@@ -1,0 +1,2 @@
+{% extends 'energy/base.html' %}
+{% block content %}<header class="heading"><div><p class="eyebrow">مدیریت داده‌های دستی</p><h1>{{ title }}</h1></div></header><form class="panel form-panel" method="post">{% csrf_token %}{% include 'energy/fields.html' %}<div class="actions"><button class="button" type="submit">ذخیره</button><a class="button secondary" href="{% url 'records' resource %}">انصراف</a></div></form>{% endblock %}

@@ -1,0 +1,35 @@
+{% load static %}<!doctype html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ title|default:'ورود' }} | انرژی‌فلو</title><link rel="stylesheet" href="{% static 'energy/style.css' %}">{% block head %}{% endblock %}</head>
+<body>
+<a class="skip" href="#content">رفتن به محتوای اصلی</a>
+<div class="shell{% if not user.is_authenticated %} guest{% endif %}">
+{% if user.is_authenticated %}
+<aside class="sidebar">
+  <a class="brand" href="{% url 'overview' %}"><span class="brand-icon" aria-hidden="true">ϟ</span><span>انرژی‌فلو<small>پایش و مدیریت برق</small></span></a>
+  <nav aria-label="منوی اصلی">
+    {% with page_name=request.resolver_match.url_name %}
+    <p class="nav-label">پایش شبکه</p>
+    <a href="{% url 'overview' %}" {% if page_name == 'overview' %}aria-current="page"{% endif %}>نمای کلی</a>
+    <a href="{% url 'analytics' %}" {% if page_name == 'analytics' %}aria-current="page"{% endif %}>تحلیل داده‌ها</a>
+    <a href="{% url 'history' %}" {% if page_name == 'history' %}aria-current="page"{% endif %}>داده‌های تاریخی</a>
+    <a href="{% url 'opsd-prices' %}" {% if page_name == 'opsd-prices' %}aria-current="page"{% endif %}>قیمت تاریخی برق</a>
+    <p class="nav-label">مدیریت داده‌های دستی</p>
+    <a href="{% url 'records' 'plants' %}" {% if resource == 'plants' %}aria-current="page"{% endif %}>نیروگاه‌ها</a>
+    <a href="{% url 'records' 'generation' %}" {% if resource == 'generation' %}aria-current="page"{% endif %}>تولید نیروگاه</a>
+    <a href="{% url 'records' 'consumption' %}" {% if resource == 'consumption' %}aria-current="page"{% endif %}>مصرف دستی</a>
+    <a href="{% url 'records' 'prices' %}" {% if resource == 'prices' %}aria-current="page"{% endif %}>قیمت دستی برق</a>
+    <p class="nav-label">پایگاه داده</p>
+    <a href="{% url 'database' %}" {% if page_name == 'database' %}aria-current="page"{% endif %}>معماری داده</a>
+    <a href="{% url 'sql-lab' %}" {% if page_name == 'sql-lab' %}aria-current="page"{% endif %}>آزمایشگاه SQL</a>
+    {% endwith %}
+  </nav>
+  <form class="account" method="post" action="{% url 'logout' %}">{% csrf_token %}<bdi>{{ user.get_username }}</bdi><button class="button secondary" type="submit">خروج</button></form>
+</aside>
+{% endif %}
+<main id="content">
+  {% for message in messages %}<div class="notice {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</div>
+</body></html>

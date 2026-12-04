@@ -1,0 +1,19 @@
+{% extends 'energy/base.html' %}{% load energy_fa %}
+{% block content %}
+<header class="heading"><div><p class="eyebrow">مدیریت داده‌های دستی</p><h1>{{ title }}</h1></div><a class="button" href="{% url 'create' resource %}">افزودن {{ spec.singular }}</a></header>
+{% if resource == 'plants' %}
+<form method="get" class="panel filters">
+<div class="field"><label for="search">جست‌وجوی نام یا شناسه</label><input id="search" name="q" value="{{ term }}" maxlength="120"></div>
+<div class="field"><label for="country">کشور</label><select id="country" name="country"><option value="">همهٔ کشورها</option>{% for ref in countries %}<option value="{{ ref.code }}" {% if ref.code == country %}selected{% endif %}>{{ ref|local_ref }}</option>{% endfor %}</select></div>
+<div class="field"><label for="source">منبع انرژی</label><select id="source" name="source"><option value="">همهٔ منابع</option>{% for ref in sources %}<option value="{{ ref.code }}" {% if ref.code == source %}selected{% endif %}>{{ ref|local_ref }}</option>{% endfor %}</select></div>
+<div class="actions"><button class="button" type="submit">جست‌وجو</button><a class="button secondary" href="{{ request.path }}">پاک کردن</a></div></form>
+{% else %}{% include 'energy/filters.html' %}{% endif %}
+<div class="scroll panel" tabindex="0" role="region" aria-label="جدول {{ title }}"><table><thead><tr>
+{% if resource == 'plants' %}<th>شناسه</th><th>نام نیروگاه</th><th>کشور</th><th>منبع انرژی</th><th>ظرفیت (مگاوات)</th>
+{% else %}<th>مرجع</th><th>آغاز ساعت (UTC)</th><th>{% if resource == 'prices' %}قیمت (یورو/مگاوات‌ساعت){% else %}انرژی (مگاوات‌ساعت){% endif %}</th>{% endif %}<th>عملیات</th></tr></thead><tbody>
+{% for item in page %}<tr>
+{% if resource == 'plants' %}<td><bdi>{{ item.code }}</bdi></td><td>{{ item.name }}</td><td>{{ item.country|local_ref }}</td><td>{{ item.source|local_ref }}</td><td>{{ item.capacity_mw|fa_number:4 }}</td>
+{% else %}<td>{% if resource == 'generation' %}<bdi>{{ item.plant }}</bdi>{% elif resource == 'consumption' %}{{ item.country|local_ref }}{% else %}{{ item.zone|local_ref }}{% endif %}</td><td><bdi dir="ltr">{{ item.hour|jalali }}</bdi></td><td><bdi>{% if resource == 'prices' %}{{ item.eur_mwh|fa_number:4 }}{% else %}{{ item.mwh|fa_number:4 }}{% endif %}</bdi></td>{% endif %}
+<td><a href="{% url 'detail' resource item.pk %}">جزئیات</a></td></tr>
+{% empty %}<tr><td colspan="{% if resource == 'plants' %}6{% else %}4{% endif %}">رکوردی پیدا نشد.</td></tr>{% endfor %}</tbody></table></div>
+{% include 'energy/pagination.html' %}{% endblock %}

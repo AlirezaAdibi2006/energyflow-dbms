@@ -1,0 +1,3 @@
+{% extends 'energy/base.html' %}
+{% block content %}<section class="panel login"><p class="eyebrow">انرژی‌فلو · پایش و مدیریت برق</p><h1>ورود به سامانه</h1><p class="muted">برای مشاهده و مدیریت داده‌ها وارد شوید.</p>
+<form method="post">{% csrf_token %}{% include 'energy/fields.html' %}<input type="hidden" name="next" value="{{ next }}"><button class="button" type="submit">ورود</button></form></section>{% endblock %}

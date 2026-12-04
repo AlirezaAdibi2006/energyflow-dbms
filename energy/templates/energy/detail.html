@@ -1,0 +1,9 @@
+{% extends 'energy/base.html' %}{% load energy_fa %}
+{% block content %}<header class="heading"><div><p class="eyebrow">جزئیات رکورد دستی</p><h1>{% if resource == 'plants' %}{{ item.name }}{% else %}{{ title }}{% endif %}</h1></div><div class="actions"><a class="button" href="{% url 'edit' resource item.pk %}">ویرایش</a><a class="button danger" href="{% url 'delete' resource item.pk %}">حذف</a><a class="button secondary" href="{% url 'records' resource %}">بازگشت به فهرست</a></div></header>
+<dl class="panel details">
+{% if resource == 'plants' %}<dt>شناسه</dt><dd><bdi>{{ item.code }}</bdi></dd><dt>کشور</dt><dd>{{ item.country|local_ref }}</dd><dt>منبع انرژی</dt><dd>{{ item.source|local_ref }}</dd><dt>ظرفیت (مگاوات)</dt><dd>{{ item.capacity_mw|fa_number:4 }}</dd>
+{% else %}<dt>آغاز ساعت (UTC)</dt><dd><bdi dir="ltr">{{ item.hour|jalali }}</bdi></dd>
+{% if resource == 'generation' %}<dt>نیروگاه</dt><dd><a href="{% url 'detail' 'plants' item.plant_id %}"><bdi>{{ item.plant }}</bdi></a></dd><dt>تولید (مگاوات‌ساعت)</dt><dd>{{ item.mwh|fa_number:4 }}</dd>
+{% elif resource == 'consumption' %}<dt>کشور</dt><dd>{{ item.country|local_ref }}</dd><dt>مصرف (مگاوات‌ساعت)</dt><dd>{{ item.mwh|fa_number:4 }}</dd>
+{% else %}<dt>منطقهٔ معاملاتی</dt><dd>{{ item.zone|local_ref }}</dd><dt>قیمت (یورو/مگاوات‌ساعت)</dt><dd><bdi>{{ item.eur_mwh|fa_number:4 }}</bdi></dd>{% endif %}{% endif %}</dl>
+{% if add_reading %}<section class="panel form-panel"><div class="heading"><h2>آخرین قرائت‌های دستی</h2><a href="{{ add_reading }}">افزودن قرائت</a></div><ul>{% for r in readings %}<li><a href="{% url 'detail' 'generation' r.pk %}"><bdi dir="ltr">{{ r.hour|jalali }}</bdi> · {{ r.mwh|fa_number:4 }} مگاوات‌ساعت</a></li>{% empty %}<li>هنوز قرائتی ثبت نشده است.</li>{% endfor %}</ul></section>{% endif %}{% endblock %}
